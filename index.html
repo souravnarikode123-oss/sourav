@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local Expense Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js"
+      integrity="sha256-/P6KycdxY6SY+4dJVpaz6RtWLpmjHtkobaN6D+PfYZ8="
+      crossorigin="anonymous"
+      defer
+    ></script>
+    <script src="app.js" type="module" defer></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Personal Finance</p>
+        <h1>My Expense Tracker</h1>
+        <p class="subtitle">Track daily spending by category with instant insights.</p>
+      </div>
+      <button class="ghost-btn" id="clear-data-btn" type="button">
+        Clear All Data
+      </button>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>Add Expense</h2>
+        <form id="expense-form">
+          <div class="form-grid">
+            <label>
+              <span>Date</span>
+              <input type="date" name="date" required />
+            </label>
+            <label>
+              <span>Amount (₹)</span>
+              <input type="number" name="amount" min="0" step="0.01" placeholder="0.00" required />
+            </label>
+            <label>
+              <span>Category</span>
+              <select name="category" required>
+                <option value="fuel">Fuel</option>
+                <option value="food">Food</option>
+                <option value="travel">Travel</option>
+                <option value="shopping">Shopping</option>
+                <option value="utilities">Utilities</option>
+                <option value="health">Health</option>
+                <option value="other" selected>Other</option>
+              </select>
+            </label>
+            <label>
+              <span>Notes</span>
+              <input type="text" name="notes" placeholder="Optional description" />
+            </label>
+          </div>
+          <button class="primary-btn" type="submit">Add Expense</button>
+        </form>
+      </section>
+
+      <section class="panel summary-panel">
+        <div class="summary-card">
+          <p>Total This Month</p>
+          <h3 id="total-month">₹0</h3>
+        </div>
+        <div class="summary-card">
+          <p>Average Daily Spend</p>
+          <h3 id="avg-daily">₹0</h3>
+        </div>
+        <div class="summary-card">
+          <p>Top Category</p>
+          <h3 id="top-category">—</h3>
+        </div>
+        <div class="summary-card">
+          <p>Last 7 Days</p>
+          <h3 id="last-week">₹0</h3>
+        </div>
+      </section>
+
+      <section class="panel filters-panel">
+        <h2>Filters</h2>
+        <div class="filter-grid">
+          <label>
+            <span>Category</span>
+            <select id="filter-category">
+              <option value="all">All</option>
+              <option value="fuel">Fuel</option>
+              <option value="food">Food</option>
+              <option value="travel">Travel</option>
+              <option value="shopping">Shopping</option>
+              <option value="utilities">Utilities</option>
+              <option value="health">Health</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <label>
+            <span>Date Range</span>
+            <input type="text" id="filter-range" placeholder="YYYY-MM-DD to YYYY-MM-DD" />
+          </label>
+          <button class="secondary-btn" id="apply-filter-btn" type="button">Apply</button>
+          <button class="ghost-btn" id="reset-filter-btn" type="button">Reset</button>
+        </div>
+      </section>
+
+      <section class="panel table-panel">
+        <div class="panel-header">
+          <h2>All Expenses</h2>
+          <div class="table-actions">
+            <input type="search" id="search-input" placeholder="Search notes..." />
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table id="expenses-table">
+            <thead>
+              <tr>
+                <th data-sort="date">Date</th>
+                <th data-sort="category">Category</th>
+                <th data-sort="amount" class="numeric">Amount (₹)</th>
+                <th>Notes</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel charts-panel">
+        <div class="chart-card">
+          <div class="panel-header">
+            <h2>Weekly Spend (Last 4 Weeks)</h2>
+          </div>
+          <canvas id="weekly-chart"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="panel-header">
+            <h2>This Month by Category</h2>
+          </div>
+          <canvas id="category-chart"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="panel-header">
+            <h2>Daily Spend (This Week)</h2>
+          </div>
+          <canvas id="daily-chart"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <template id="toast-template">
+      <div class="toast">
+        <span class="message"></span>
+        <button type="button" class="toast-close" aria-label="Close">&times;</button>
+      </div>
+    </template>
+    <div class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
+
